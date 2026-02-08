@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Surprise 🍫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:linear-gradient(135deg,#ffd1dc,#ff9a9e);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  width:90%;
+  max-width:420px;
+  border-radius:25px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 25px 45px rgba(0,0,0,0.2);
+  position:relative;
+  z-index:2;
+}
+
+.gift, .chocolate{
+  font-size:90px;
+  animation:pop 1.2s infinite alternate;
+}
+
+@keyframes pop{
+  from{transform:scale(1);}
+  to{transform:scale(1.08);}
+}
+
+h1{
+  color:#e91e63;
+  margin:15px 0 10px;
+}
+
+p{
+  color:#777;
+  font-size:15px;
+}
+
+.btn{
+  margin-top:20px;
+  background:#e91e63;
+  border:none;
+  color:#fff;
+  padding:14px 28px;
+  font-size:16px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.hidden{ display:none; }
+
+/* hearts animation */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:#ff4d6d;
+  font-size:16px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(0);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="step1">
+  <div class="gift">🎁</div>
+  <h1 id="helloText">Hey 💖</h1>
+  <p>I have something sweet for you...</p>
+  <button class="btn" onclick="unwrap()">Unwrap it 🎁</button>
+</div>
+
+<div class="card hidden" id="step2">
+  <div class="chocolate">🍫</div>
+  <h1>Sweet Surprise! 🍫</h1>
+  <p id="finalMsg"></p>
+</div>
+
+<script>
+/* floating hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*15+12)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* read data from link */
+const params=new URLSearchParams(window.location.search);
+const raw=params.get("id");
+
+let name="Someone";
+let msg="A sweet chocolate just for you 💕";
+
+if(raw){
+  try{
+    const decoded=atob(raw);
+    const parts=decoded.split(/her|him/);
+    name=parts[0] || name;
+    msg=parts[1] || msg;
+  }catch(e){}
+}
+
+document.getElementById("helloText").innerText=`Hey ${name} 💖`;
+document.getElementById("finalMsg").innerText=msg;
+
+/* unwrap animation */
+function unwrap(){
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>

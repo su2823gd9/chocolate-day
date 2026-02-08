@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day Special 🍫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ffd1dc,#ff9a9e);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:#fff;
+  width:92%;
+  max-width:420px;
+  border-radius:25px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.choco{
+  font-size:60px;
+  margin-bottom:10px;
+}
+
+h1{
+  color:#e91e63;
+  margin:10px 0;
+}
+
+.subtitle{
+  color:#777;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  text-align:left;
+  margin:12px 0 6px;
+  color:#e91e63;
+  font-weight:600;
+  font-size:14px;
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ffd1dc;
+  outline:none;
+  font-size:14px;
+}
+
+textarea{ resize:none; }
+
+.gender{
+  display:flex;
+  gap:10px;
+  margin-top:5px;
+}
+
+.gender button{
+  flex:1;
+  padding:12px;
+  border-radius:15px;
+  border:2px solid #ffd1dc;
+  background:#fff;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.gender button.active{
+  background:#e91e63;
+  color:#fff;
+  border-color:#e91e63;
+}
+
+.main-btn{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:#e91e63;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.result{
+  display:none;
+  margin-top:20px;
+  background:#fff0f5;
+  border:2px dashed #e91e63;
+  border-radius:15px;
+  padding:15px;
+}
+
+.link-box{
+  background:#fff;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  word-break:break-all;
+  margin:10px 0;
+}
+
+.copy-btn{
+  background:#e91e63;
+  color:#fff;
+  border:none;
+  padding:10px 20px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.insta{
+  margin-top:15px;
+}
+
+.insta a{
+  text-decoration:none;
+  color:#e91e63;
+  font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="choco">🍫</div>
+  <h1>Chocolate Day Special</h1>
+  <div class="subtitle">Send a sweet surprise to your crush 💖</div>
+
+  <div id="formArea">
+    <label>Partner's Name 💕</label>
+    <input type="text" id="name" placeholder="Their sweet name...">
+
+    <label>Recipient Gender 🎁</label>
+    <div class="gender">
+      <button onclick="setGender('her')" id="herBtn">👩 For Her</button>
+      <button onclick="setGender('him')" id="himBtn">👨 For Him</button>
+    </div>
+
+    <label>Optional Custom Message 💌</label>
+    <textarea id="msg" rows="3" placeholder="A sweet chocolate just for you..."></textarea>
+
+    <button class="main-btn" onclick="generateLink()">Generate Chocolate Link 🍫</button>
+  </div>
+
+  <div class="result" id="result">
+    ✨ <b>Your chocolate link is ready!</b>
+    <div class="link-box" id="finalLink"></div>
+    <button class="copy-btn" onclick="copyLink()">📋 Copy Link</button>
+  </div>
+
+  <div class="insta">
+    <a href="https://www.instagram.com/mr.nishant__001/" target="_blank">
+      📷 @mr.nishant__001
+    </a>
+  </div>
+</div>
+
+<script>
+let gender = "";
+
+function setGender(g){
+  gender = g;
+  document.getElementById("herBtn").classList.remove("active");
+  document.getElementById("himBtn").classList.remove("active");
+
+  if(g === "her") document.getElementById("herBtn").classList.add("active");
+  if(g === "him") document.getElementById("himBtn").classList.add("active");
+}
+
+function generateLink(){
+  const name = document.getElementById("name").value.trim();
+  const msg = document.getElementById("msg").value.trim();
+
+  if(name === "" || gender === ""){
+    alert("Please name aur gender select karo ❤️");
+    return;
+  }
+
+  const id = btoa(name + gender + msg).replace(/=/g,"");
+  const link = `${location.origin}${location.pathname}?id=${id}`;
+
+  document.getElementById("finalLink").innerText = link;
+  document.getElementById("result").style.display = "block";
+}
+
+function copyLink(){
+  const text = document.getElementById("finalLink").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Link copied ❤️");
+}
+</script>
+
